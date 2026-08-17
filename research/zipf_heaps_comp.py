@@ -5,6 +5,14 @@ from collections import Counter
 import numpy as np
 
 TXT="extracted/TausczikPennebaker2010.txt"
+import os as _os, sys as _sys
+# This probe needs any long English plain-text file. The original used text extracted from a
+# published paper, which is not redistributed here for copyright reasons. Point TXT at any
+# long English text to reproduce the method; the recorded numbers are in the research notes.
+if not _os.path.exists(TXT):
+    _sys.exit(f'input not distributed: {TXT}\n'
+              'Set TXT to any long English plain-text file to run this probe.')
+
 raw=open(TXT,encoding="utf-8",errors="ignore").read()
 toks=re.findall(r"[a-z']+",raw.lower())
 

@@ -1,6 +1,14 @@
 """1) Is there a LENGTH-STABLE rhythm measure independent of mean & SD?
    2) Is POS-bigram entropy independent of CDI formality?
    3) Pinned n-gram LM cross-entropy: deterministic + length behaviour."""
+import os as _os, sys as _sys
+# Inputs not redistributed here: text extracted from published papers (copyright)
+# and tables derived from a published taxonomy. Substitute equivalents to re-run;
+# the numbers this produced are recorded in the research notes alongside it.
+for _p in ['extracted/2503.05992v2.txt', 'extracted/LIWC-22Manual-DevelopmentandPsychometrics.txt', 'extracted/TausczikPennebaker2010.txt']:
+    if not _os.path.exists(_p):
+        _sys.exit(f'input not distributed: {_p}')
+
 import re, math, random
 import numpy as np, spacy
 from collections import Counter, defaultdict

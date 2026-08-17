@@ -2,6 +2,14 @@
 (b) does 'engagement' add anything beyond shipped 2nd-person/imperative/question rates?
 (c) what does the Biber (pybiber, MIT) stance list add over the Hyland-style one?
 """
+import os as _os, sys as _sys
+# Inputs not redistributed here: text extracted from published papers (copyright)
+# and tables derived from a published taxonomy. Substitute equivalents to re-run;
+# the numbers this produced are recorded in the research notes alongside it.
+for _p in ['/tmp/hyland_stance.json']:
+    if not _os.path.exists(_p):
+        _sys.exit(f'input not distributed: {_p}')
+
 import json, re, glob
 import numpy as np
 import spacy

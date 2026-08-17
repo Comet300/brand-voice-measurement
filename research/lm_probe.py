@@ -6,6 +6,13 @@ from collections import Counter, defaultdict
 nlp=spacy.load("en_core_web_sm",disable=["ner","lemmatizer"]); nlp.max_length=3000000
 def load(p,n=400000): return re.sub(r"\s+"," ",open(p,encoding="utf-8",errors="ignore").read())[:n]
 P="extracted/"
+import os as _os, sys as _sys
+# Text extracted from published papers is not redistributed here (copyright).
+# Point P at a directory of long English .txt files to re-run this probe; the numbers
+# it produced are recorded in the research notes alongside it.
+if not _os.path.isdir(P):
+    _sys.exit(f'input directory not distributed: {P}')
+
 ref=nlp(load(P+"LIWC-22Manual-DevelopmentandPsychometrics.txt"))
 tst=nlp(load(P+"TausczikPennebaker2010.txt"))
 tst2=nlp(load(P+"2503.05992v2.txt"))

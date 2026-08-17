@@ -2,6 +2,13 @@
 import gzip,bz2,lzma,re,random
 import numpy as np
 P="extracted/"
+import os as _os, sys as _sys
+# Text extracted from published papers is not redistributed here (copyright).
+# Point P at a directory of long English .txt files to re-run this probe; the numbers
+# it produced are recorded in the research notes alongside it.
+if not _os.path.isdir(P):
+    _sys.exit(f'input directory not distributed: {P}')
+
 def load(p,n): return re.sub(r"\s+"," ",open(P+p,encoding="utf-8",errors="ignore").read())[:n]
 def C(b,algo):
     if algo=="gzip": return len(gzip.compress(b,9,mtime=0))

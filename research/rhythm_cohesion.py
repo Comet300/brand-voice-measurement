@@ -1,5 +1,13 @@
 """Sentence-length rhythm and cohesion: is anything here independent of what we ship?
 Key question: does a lag-1 autocorrelation of sentence length add anything over SD?"""
+import os as _os, sys as _sys
+# Inputs not redistributed here: text extracted from published papers (copyright)
+# and tables derived from a published taxonomy. Substitute equivalents to re-run;
+# the numbers this produced are recorded in the research notes alongside it.
+for _p in ['extracted/TausczikPennebaker2010.txt']:
+    if not _os.path.exists(_p):
+        _sys.exit(f'input not distributed: {_p}')
+
 import re, math, random
 import numpy as np, spacy
 from collections import Counter

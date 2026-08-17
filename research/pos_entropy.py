@@ -9,6 +9,14 @@ nlp = spacy.load("en_core_web_sm", disable=["ner","lemmatizer"])
 nlp.max_length = 3000000
 
 TXT = "extracted/TausczikPennebaker2010.txt"
+import os as _os, sys as _sys
+# This probe needs any long English plain-text file. The original used text extracted from a
+# published paper, which is not redistributed here for copyright reasons. Point TXT at any
+# long English text to reproduce the method; the recorded numbers are in the research notes.
+if not _os.path.exists(TXT):
+    _sys.exit(f'input not distributed: {TXT}\n'
+              'Set TXT to any long English plain-text file to run this probe.')
+
 raw = open(TXT, encoding="utf-8", errors="ignore").read()
 raw = re.sub(r"\s+", " ", raw)
 doc = nlp(raw[:400000])
