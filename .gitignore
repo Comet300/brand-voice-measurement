@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Fetched, not redistributed - see scripts/fetch_norms.py
+norms/liwc22_norms.csv
+norms/*.xlsx
+
+# Never commit: third-party paper text, or any corpus under study
+extracted/
+*.pdf
